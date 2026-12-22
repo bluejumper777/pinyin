@@ -15,13 +15,16 @@
  *                              Distractors come from earlier lessons (chosen by the screen).
  *   tones: [{answer, sound, options}],              only when steps include 'tones' (8 items, options = 4 tones)
  *   spellDemo: [{parts, partSounds, result, sound, word, emoji}],   p3+ (4 items; parts are letters already learned)
+ *                              word = one character, spoken ALONE by TTS: never a polyphonic one (色 车 发 ...);
+ *                              emoji optional as for cards
  *   spellQuiz: [{answer, sound, options}]           p3+ (8 items, 3 options; the answer's position varies)
  * }
  *
  * card (type 'letter') = {
  *   type: 'letter', id, text, kind: 'initial' | 'final' | 'whole',
  *   sound: '@bo1',             呼读音. Whole syllables: 1st tone, except ci=@ci2 and ri=@ri4 (same as c and r)
- *   emoji, picture,            picture = short caption under the emoji (pure Chinese)
+ *   emoji, picture,            picture = short caption under the emoji (pure Chinese). emoji is left out when no
+ *                              emoji clearly shows the picture word (the screen then shows the caption only)
  *   rhyme,                     display only (Latin letters allowed)
  *   say: [seq],                spoken intro of the card
  *   tones, toneSounds,         optional: 4 tone-marked forms + their '@' recordings (finals, whole syllables)
@@ -54,7 +57,7 @@
             tones: ['ā', 'á', 'ǎ', 'à'], toneSounds: ['@a1', '@a2', '@a3', '@a4'], write: 'a' },
           { type: 'letter', id: 'o', text: 'o', kind: 'final', sound: '@o1', emoji: '🐓', picture: '公鸡喔喔叫',
             rhyme: '圆圆嘴巴 o o o',
-            say: ['@o1', '公鸡喔喔叫，圆圆嘴巴', '@o1', '@o1', '@o1'],
+            say: ['@o1', '大公鸡早上叫', '@o1', '@o1', '圆圆嘴巴', '@o1'],
             tones: ['ō', 'ó', 'ǒ', 'ò'], toneSounds: ['@o1', '@o2', '@o3', '@o4'], write: 'o' },
           { type: 'letter', id: 'e', text: 'e', kind: 'final', sound: '@e1', emoji: '🦢', picture: '白鹅',
             rhyme: '扁扁嘴巴 e e e',
@@ -62,7 +65,8 @@
             tones: ['ē', 'é', 'ě', 'è'], toneSounds: ['@e1', '@e2', '@e3', '@e4'], write: 'e' },
           { type: 'tip', id: 'tip-tones', title: '四个声调', text: '一声平，二声扬，三声拐弯，四声降',
             show: ['ā', 'á', 'ǎ', 'à'], showSounds: ['@a1', '@a2', '@a3', '@a4'],
-            say: ['拼音有四个声调。', '一声平，二声扬，三声拐弯，四声降。', '@a1', '@a2', '@a3', '@a4'] }
+            say: ['拼音有四个声调。', '第一声，平平的。', '@a1', '第二声，往上扬。', '@a2', '第三声，拐个弯。', '@a3',
+              '第四声，往下降。', '@a4'] }
         ],
         letters: ['a', 'o', 'e'],
         listen: ['a', 'o', 'e'],
@@ -130,12 +134,12 @@
           { type: 'letter', id: 'm', text: 'm', kind: 'initial', sound: '@mo1', emoji: '✋', picture: '摸一摸',
             rhyme: '摸一摸 m m m，两个门洞 m m m',
             say: ['@mo1', '摸一摸，两个门洞', '@mo1', '@mo1', '@mo1'], write: 'm' },
-          { type: 'letter', id: 'f', text: 'f', kind: 'initial', sound: '@fo2', emoji: '🌂', picture: '一根拐棍',
+          { type: 'letter', id: 'f', text: 'f', kind: 'initial', sound: '@fo2', picture: '一根拐棍',
             rhyme: '一根拐棍 f f f',
             say: ['@fo2', '像一根拐棍', '@fo2', '@fo2', '@fo2'], write: 'f' },
           { type: 'tip', id: 'tip-spell2', title: '两拼音节', text: '前音轻短后音重，两音相连猛一碰',
             show: ['b', 'a', 'bā'], showSounds: ['@bo1', '@a1', '@ba1'],
-            say: ['声母和韵母碰一碰，就拼成了音节。', '前音轻短后音重，两音相连猛一碰。', '@bo1', '@a1', '@ba1'] }
+            say: ['声母和韵母碰一碰，就拼成了音节。', '声母读得又轻又短，韵母读得又响又亮，两个音快快连起来。', '@bo1', '@a1', '@ba1'] }
         ],
         letters: ['b', 'p', 'm', 'f'],
         listen: ['b', 'p', 'm', 'f'],
@@ -143,7 +147,7 @@
           { parts: ['b', 'a'], partSounds: ['@bo1', '@a1'], result: 'bā', sound: '@ba1', word: '八', emoji: '8️⃣' },
           { parts: ['m', 'a'], partSounds: ['@mo1', '@a1'], result: 'mā', sound: '@ma1', word: '妈', emoji: '👩' },
           { parts: ['p', 'o'], partSounds: ['@po1', '@o1'], result: 'pó', sound: '@po2', word: '婆', emoji: '👵' },
-          { parts: ['m', 'i'], partSounds: ['@mo1', '@yi1'], result: 'mǐ', sound: '@mi3', word: '米', emoji: '🍚' }
+          { parts: ['f', 'u'], partSounds: ['@fo2', '@wu1'], result: 'fú', sound: '@fu2', word: '福' }
         ],
         spellQuiz: [
           { answer: 'bà', sound: '@ba4', options: ['pà', 'bà', 'mà'] },
@@ -167,14 +171,14 @@
         cards: [
           { type: 'letter', id: 'd', text: 'd', kind: 'initial', sound: '@de2', emoji: '🐴', picture: '马蹄得得',
             rhyme: '马蹄得得 d d d，左下半圆 d d d',
-            say: ['@de2', '小马跑，马蹄得得，左下半圆', '@de2', '@de2', '@de2'], write: 'd' },
+            say: ['@de2', '小马跑起来，马蹄响', '@de2', '@de2', '左下半圆', '@de2'], write: 'd' },
           { type: 'letter', id: 't', text: 't', kind: 'initial', sound: '@te4', emoji: '☂️', picture: '伞柄朝下',
             rhyme: '伞柄朝下 t t t',
             say: ['@te4', '一把雨伞，伞柄朝下', '@te4', '@te4', '@te4'], write: 't' },
           { type: 'letter', id: 'n', text: 'n', kind: 'initial', sound: '@ne4', emoji: '🚪', picture: '一个门洞',
             rhyme: '一个门洞 n n n',
             say: ['@ne4', '一个门洞', '@ne4', '@ne4', '@ne4'], write: 'n' },
-          { type: 'letter', id: 'l', text: 'l', kind: 'initial', sound: '@le4', emoji: '✏️', picture: '一根小棍',
+          { type: 'letter', id: 'l', text: 'l', kind: 'initial', sound: '@le4', picture: '一根小棍',
             rhyme: '一根小棍 l l l',
             say: ['@le4', '一根小棍，直直的', '@le4', '@le4', '@le4'], write: 'l' },
           { type: 'tip', id: 'tip-nl-v', title: '两点不能丢', text: 'n 和 l 遇见 ü，两点不能丢',
@@ -212,15 +216,15 @@
           { type: 'letter', id: 'g', text: 'g', kind: 'initial', sound: '@ge1', emoji: '🕊️', picture: '白鸽',
             rhyme: '白鸽白鸽 g g g，像个9字 g g g',
             say: ['@ge1', '一只白鸽，像个九字', '@ge1', '@ge1', '@ge1'], write: 'g' },
-          { type: 'letter', id: 'k', text: 'k', kind: 'initial', sound: '@ke1', emoji: '🐸', picture: '小蝌蚪',
+          { type: 'letter', id: 'k', text: 'k', kind: 'initial', sound: '@ke1', picture: '小蝌蚪',
             rhyme: '蝌蚪蝌蚪 k k k',
             say: ['@ke1', '小蝌蚪，找妈妈', '@ke1', '@ke1', '@ke1'], write: 'k' },
           { type: 'letter', id: 'h', text: 'h', kind: 'initial', sound: '@he1', emoji: '🥤', picture: '喝水',
             rhyme: '喝水喝水 h h h，像把椅子 h h h',
-            say: ['@he1', '喝水的喝，像一把椅子', '@he1', '@he1', '@he1'], write: 'h' },
+            say: ['@he1', '小朋友喝水，像一把椅子', '@he1', '@he1', '@he1'], write: 'h' },
           { type: 'tip', id: 'tip-spell3', title: '三拼音节', text: '声轻介快韵母响，三音连读很顺当',
             show: ['g', 'u', 'a', 'guā'], showSounds: ['@ge1', '@wu1', '@a1', '@gua1'],
-            say: ['声母、介母、韵母，三个音连起来读。', '声轻介快韵母响，三音连读很顺当。', '@ge1', '@wu1', '@a1', '@gua1'] }
+            say: ['声母、介母、韵母，三个音连起来读。', '声母读得轻，中间的介母读得快，韵母读得响亮。', '@ge1', '@wu1', '@a1', '@gua1'] }
         ],
         letters: ['g', 'k', 'h'],
         listen: ['g', 'k', 'h'],
@@ -250,7 +254,7 @@
         intro: ['今天我们学习三个声母。', '@ji1', '@qi1', '@xi1', '它们遇见小鱼，会发生什么呢？'],
         steps: ['learn', 'listen', 'spell', 'write', 'game'],
         cards: [
-          { type: 'letter', id: 'j', text: 'j', kind: 'initial', sound: '@ji1', emoji: '🐔', picture: '小鸡',
+          { type: 'letter', id: 'j', text: 'j', kind: 'initial', sound: '@ji1', emoji: '🐤', picture: '小鸡',
             rhyme: '小鸡小鸡 j j j',
             say: ['@ji1', '一只小鸡，叽叽叽', '@ji1', '@ji1', '@ji1'], write: 'j' },
           { type: 'letter', id: 'q', text: 'q', kind: 'initial', sound: '@qi1', emoji: '🎈', picture: '气球',
@@ -258,7 +262,7 @@
             say: ['@qi1', '一个气球，左上半圆', '@qi1', '@qi1', '@qi1'], write: 'q' },
           { type: 'letter', id: 'x', text: 'x', kind: 'initial', sound: '@xi1', emoji: '🍉', picture: '切西瓜',
             rhyme: '切开西瓜 x x x，一个叉叉 x x x',
-            say: ['@xi1', '切开大西瓜，像个叉叉', '@xi1', '@xi1', '@xi1'], write: 'x' },
+            say: ['@xi1', '切开大西瓜，西瓜的西', '@xi1', '@xi1', '@xi1'], write: 'x' },
           { type: 'tip', id: 'tip-jqx', title: '去掉两点', text: '小ü见了 j q x，去掉两点还读ü',
             show: ['jū', 'qū', 'xū'], showSounds: ['@ju1', '@qu1', '@xu1'],
             say: ['@ji1', '@qi1', '@xi1', '小鱼的两个点，碰到这三个声母就要去掉，读音不变。', '@ju1', '@qu1', '@xu1'] }
@@ -266,7 +270,7 @@
         letters: ['j', 'q', 'x'],
         listen: ['j', 'q', 'x'],
         spellDemo: [
-          { parts: ['j', 'i'], partSounds: ['@ji1', '@yi1'], result: 'jī', sound: '@ji1', word: '鸡', emoji: '🐤' },
+          { parts: ['j', 'i'], partSounds: ['@ji1', '@yi1'], result: 'jī', sound: '@ji1', word: '鸡', emoji: '🐔' },
           { parts: ['q', 'i'], partSounds: ['@qi1', '@yi1'], result: 'qī', sound: '@qi1', word: '七', emoji: '7️⃣' },
           { parts: ['j', 'ü'], partSounds: ['@ji1', '@yu1'], result: 'jú', sound: '@ju2', word: '橘', emoji: '🍊' },
           { parts: ['x', 'i', 'a'], partSounds: ['@xi1', '@yi1', '@a1'], result: 'xiā', sound: '@xia1', word: '虾', emoji: '🦐' }
@@ -316,8 +320,8 @@
         letters: ['z', 'c', 's', 'zi', 'ci', 'si'],
         listen: ['z', 'c', 's'],
         spellDemo: [
+          { parts: ['z', 'u'], partSounds: ['@zi1', '@wu1'], result: 'zú', sound: '@zu2', word: '足', emoji: '🦶' },
           { parts: ['c', 'a'], partSounds: ['@ci2', '@a1'], result: 'cā', sound: '@ca1', word: '擦', emoji: '🧽' },
-          { parts: ['s', 'e'], partSounds: ['@si1', '@e1'], result: 'sè', sound: '@se4', word: '色', emoji: '🎨' },
           { parts: ['z', 'u', 'o'], partSounds: ['@zi1', '@wu1', '@o1'], result: 'zuò', sound: '@zuo4', word: '坐', emoji: '💺' },
           { parts: ['s', 'u', 'o'], partSounds: ['@si1', '@wu1', '@o1'], result: 'suǒ', sound: '@suo3', word: '锁', emoji: '🔒' }
         ],
@@ -338,7 +342,7 @@
         id: 'p8',
         title: 'zh ch sh r',
         name: '翘舌音',
-        intro: ['今天我们学习四个翘舌音声母。', '@zhi1', '@chi1', '@shi1', '@ri4', '还有四个整体认读音节。'],
+        intro: ['今天我们学习四个声母，读的时候舌尖要翘起来。', '@zhi1', '@chi1', '@shi1', '@ri4', '还有四个整体认读音节。'],
         steps: ['learn', 'listen', 'spell', 'write', 'game'],
         cards: [
           { type: 'letter', id: 'zh', text: 'zh', kind: 'initial', sound: '@zhi1', emoji: '🕷️', picture: '蜘蛛',
@@ -374,7 +378,7 @@
         listen: ['zh', 'ch', 'sh', 'r'],
         spellDemo: [
           { parts: ['zh', 'u'], partSounds: ['@zhi1', '@wu1'], result: 'zhū', sound: '@zhu1', word: '猪', emoji: '🐷' },
-          { parts: ['ch', 'e'], partSounds: ['@chi1', '@e1'], result: 'chē', sound: '@che1', word: '车', emoji: '🚗' },
+          { parts: ['ch', 'a'], partSounds: ['@chi1', '@a1'], result: 'chá', sound: '@cha2', word: '茶', emoji: '🍵' },
           { parts: ['sh', 'u'], partSounds: ['@shi1', '@wu1'], result: 'shū', sound: '@shu1', word: '书', emoji: '📖' },
           { parts: ['r', 'e'], partSounds: ['@ri4', '@e1'], result: 'rè', sound: '@re4', word: '热', emoji: '🥵' }
         ],
@@ -462,13 +466,14 @@
             tones: ['uī', 'uí', 'uǐ', 'uì'], toneSounds: ['@wei1', '@wei2', '@wei3', '@wei4'], write: 'ui' },
           { type: 'tip', id: 'tip-mark', title: '标调歌', text: '有a不放过，没a找o e，i u并列标在后',
             show: ['bái', 'fēi', 'shuǐ'], showSounds: ['@bai2', '@fei1', '@shui3'],
-            say: ['标调歌，跟我一起念。', '有', '@a1', '不放过，没', '@a1', '找', '@o1', '@e1', '@yi1', '@wu1', '并列标在后。'] }
+            say: ['声调要标在韵母的头上。', '两个韵母在一起，谁的嘴巴张得大，就标在谁的头上。', '@bai2', '@fei1',
+              '两个韵母的嘴巴一样小，就标在后面那一个的头上。', '@shui3'] }
         ],
         letters: ['ai', 'ei', 'ui'],
         listen: ['ai', 'ei', 'ui'],
         spellDemo: [
           { parts: ['n', 'ai'], partSounds: ['@ne4', '@ai1'], result: 'nǎi', sound: '@nai3', word: '奶', emoji: '🥛' },
-          { parts: ['f', 'ei'], partSounds: ['@fo2', '@ei1'], result: 'fēi', sound: '@fei1', word: '飞', emoji: '🦋' },
+          { parts: ['f', 'ei'], partSounds: ['@fo2', '@ei1'], result: 'fēi', sound: '@fei1', word: '飞', emoji: '✈️' },
           { parts: ['sh', 'ui'], partSounds: ['@shi1', '@wei1'], result: 'shuǐ', sound: '@shui3', word: '水', emoji: '💧' },
           { parts: ['k', 'u', 'ai'], partSounds: ['@ke1', '@wu1', '@ai1'], result: 'kuài', sound: '@kuai4', word: '筷', emoji: '🥢' }
         ],

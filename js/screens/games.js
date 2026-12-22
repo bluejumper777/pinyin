@@ -760,7 +760,7 @@
     layout();
     T.later(layout, 60);
     window.addEventListener('resize', layout);
-    var intro = mode === 'hz' ? ['翻翻乐！', '翻开卡片，找到汉字和图片的好朋友。'] : ['翻翻乐！', '翻开卡片，找到一样的两张。'];
+    var intro = mode === 'hz' ? ['翻翻看！', '翻开卡片，帮汉字找到它的图片。'] : ['翻翻看！', '翻开卡片，找到一样的两张。'];
     T.later(function () { if (isAlive()) App.audio.seq(intro); }, 350);
     reg(function () {
       alive = false;
@@ -813,7 +813,7 @@
       run: runPicture
     },
     {
-      type: 'memory', title: '翻翻乐', icon: '🃏', color: 'teal', hint: HINT_ANY,
+      type: 'memory', title: '翻翻看', icon: '🃏', color: 'teal', hint: HINT_ANY,
       ok: function (c) { return c.charsPic.length >= 3 || c.letters.length >= 3; },
       sub: function (c) { return c.charsPic.length >= 3 ? joinLabels(c.charsPic, 'emoji', 3) : joinLabels(c.letters, 'label', 3); },
       run: runMemory
@@ -886,7 +886,11 @@
       if (!alive || !res) return null;
       var stars = clamp(res.stars || 1, 1, 3);
       App.store.addStars(stars);
-      return App.ui.celebrate({ stars: stars }).then(function () { if (alive) App.go('games'); });
+      return App.ui.celebrate({ stars: stars }).then(function () {
+        if (!alive) return;
+        if (App.plan && App.plan.onDone('game', { type: g.type, stars: stars })) return;
+        App.go('games');
+      });
     });
     return function () {
       alive = false;

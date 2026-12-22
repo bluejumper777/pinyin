@@ -6,7 +6,7 @@
 
   var SAY_INTRO = '这是你的贴纸本。学完一课，就能得到一张新贴纸哦！';
   var SAY_NONE = '你还没有贴纸。快去学一课吧！';
-  var SAY_ALL = '哇！你集齐了全部贴纸，太了不起了！';
+  var SAY_ALL = '哇！所有的贴纸，你都拿到啦！你真棒！';
   var SAY_HAVE = '你已经有';
   var SAY_HAVE_END = '贴纸啦！';
   var SAY_LOCKED = '继续学习，就能得到这张贴纸哦！';

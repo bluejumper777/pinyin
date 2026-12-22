@@ -23,6 +23,7 @@
       : ['小朋友，你好！我是熊猫老师。', '今天想学什么呀？点一点下面的大按钮吧。'];
     var mascot = App.ui.mascot({ text: '小朋友，你好！今天想学什么呀？', say: greet });
     body.appendChild(mascot);
+    if (App.plan && App.plan.homeButton) body.appendChild(App.plan.homeButton());
 
     var lessons = (App.data.pinyin && App.data.pinyin.lessons) || [];
     var units = (App.data.hanzi && App.data.hanzi.units) || [];
@@ -66,7 +67,7 @@
       mini('🔤', '音节表', 'chart'),
       mini('👨‍👩‍👧', '家长', 'parent')));
     body.appendChild(h('div.home-today',
-      h('span', '今天：'), h('span.today-stars', '⭐ ' + today.stars), h('span.today-time', '⏱ ' + mins + ' 分钟')));
+      h('span', '今天：'), h('span.home-today-stars', '⭐ ' + today.stars), h('span.home-today-time', '⏱ ' + mins + ' 分钟')));
 
     function mini(icon, label, route) {
       var b = h('button.mini-btn', { type: 'button' }, h('span.mini-ico', icon), h('span.mini-lbl', label));

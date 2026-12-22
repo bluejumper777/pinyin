@@ -4,8 +4,19 @@
   var App = window.App;
   var h = App.h;
 
-  var PRAISE = ['真棒！', '答对啦！', '太厉害了！', '你真聪明！', '好极了！', '完全正确！', '你真了不起！'];
-  var ENCOURAGE = ['再想一想。', '没关系，再试一次。', '再听一听。'];
+  var PRAISE = ['真棒！', '答对啦！', '太厉害了！', '你真聪明！', '好极了！', '好样的！', '就是这样！', '你做到啦！',
+    '哇，真不错！', '给你点个赞！'];
+  var ENCOURAGE = ['再想一想。', '没关系，再试一次。', '再听一听。', '不是这个哦。', '换一个试试吧。', '不要急，慢慢来。',
+    '加油，你可以的！'];
+
+  // random line that is not the same as the previous one of its kind
+  var lastPicked = {};
+  function pickFresh(list, kind) {
+    var v = App.pick(list);
+    if (list.length > 1 && v === lastPicked[kind]) v = list[(list.indexOf(v) + 1) % list.length];
+    lastPicked[kind] = v;
+    return v;
+  }
 
   function goBack(back) {
     App.audio.sfx('tap');
@@ -112,8 +123,8 @@
       return el;
     },
 
-    praise: function () { return [App.pick(PRAISE)]; },
-    encourage: function () { return [App.pick(ENCOURAGE)]; },
+    praise: function () { return [pickFresh(PRAISE, 'p')]; },
+    encourage: function () { return [pickFresh(ENCOURAGE, 'e')]; },
 
     toast: function (text, ms) {
       var t = h('div.toast', text);

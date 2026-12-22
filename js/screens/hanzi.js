@@ -259,6 +259,7 @@
         say: finished ? ['太棒了！这一组的字，你都学会了！'] : ['真棒！游戏完成了！']
       }).then(function () {
         if (!alive) return;
+        if (App.plan && App.plan.onDone('hz-game', { unit: u.id, stars: res.stars })) return;
         if (finished) App.go('hanzi');
         else App.go('hanzi-unit', { id: u.id });
       });
@@ -561,6 +562,7 @@
             if (my !== stepToken) return;
             App.ui.celebrate({ stars: stars, title: '写会啦！', say: ['太棒了！你会写这个字啦！'] }).then(function () {
               if (!alive) return;
+              if (App.plan && App.plan.onDone('hz', { unit: u.id, c: ch.c, stars: stars })) return;
               var nextCh = u.chars[charIndex + 1];
               if (nextCh) App.go('hanzi-char', { unit: u.id, c: nextCh.c });
               else App.go('hanzi-unit', { id: u.id });

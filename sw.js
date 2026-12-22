@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.0.1';
+  var VERSION = '1.1.0';
   var SHELL_CACHE = 'xmls-shell-' + VERSION;
   var AUDIO_CACHE = 'xmls-audio-v1'; // audio file names are stable/content-hashed, so it survives app updates
   var KEEP = [SHELL_CACHE, AUDIO_CACHE];
@@ -26,6 +26,7 @@
     'css/letter-writer.css',
     'css/games.css',
     'css/parent.css',
+    'css/today.css',
     'js/core/util.js',
     'js/core/store.js',
     'js/core/audio.js',
@@ -45,6 +46,7 @@
     'js/screens/chart.js',
     'js/screens/stickers.js',
     'js/screens/parent.js',
+    'js/screens/today.js',
     'js/core/router.js',
     'js/data/hanzi-strokes.js',
     'js/lib/qrcode.js',

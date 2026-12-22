@@ -21,7 +21,7 @@
     spell: { name: '拼一拼', icon: '🧩', color: 'pink', say: ['拼一拼'],
       doneTitle: '拼得真好！', doneSay: ['你会拼音节啦！'] },
     write: { name: '写一写', icon: '✏️', color: 'green', say: ['写一写'],
-      doneTitle: '写得真好！', doneSay: ['写得真好！'] },
+      doneTitle: '写得真好！', doneSay: ['这些字母你都会写啦！'] },
     game: { name: '玩一玩', icon: '🎈', color: 'teal', say: ['玩一玩'],
       doneTitle: '玩得真棒！', doneSay: ['气球都找到啦！'] }
   };
@@ -31,7 +31,7 @@
   var KINDS = {
     initial: { cls: 'k-ini', box: 'kc-ini', name: '声母', say: ['声母'] },
     final: { cls: 'k-fin', box: 'kc-fin', name: '韵母', say: ['韵母'] },
-    whole: { cls: 'k-whole', box: 'kc-whole', name: '整体认读', say: ['整体认读'] }
+    whole: { cls: 'k-whole', box: 'kc-whole', name: '整体认读', say: ['整体认读音节'] }
   };
   var INITIALS = ['zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x',
     'r', 'z', 'c', 's', 'y', 'w'];
@@ -980,11 +980,19 @@
         App.ui.celebrate({ stars: stars, title: d.doneTitle, say: d.doneSay }).then(function () {
           if (!sc.alive()) return;
           var nx = nextStepAfter(l, k);
-          if (nx) { App.go('pinyin-step', { id: l.id, step: nx }); return; }
+          if (nx) {
+            if (App.plan && App.plan.onDone('py', { id: l.id, step: step, stars: stars })) return;
+            App.go('pinyin-step', { id: l.id, step: nx });
+            return;
+          }
           var sticker = App.store.completeLesson(TRACK, l.id);
           takePending(l.id).forEach(function (p) { if (!sticker && p.sticker) sticker = p.sticker; });
           App.ui.celebrate({ stars: lessonStars(l), title: '这一课学完啦！', sticker: sticker, say: ['太棒了！', '这一课你全部学会啦！'] })
-            .then(function () { if (sc.alive()) App.go('pinyin'); });
+            .then(function () {
+              if (!sc.alive()) return;
+              if (App.plan && App.plan.onDone('py', { id: l.id, step: step, stars: stars })) return;
+              App.go('pinyin');
+            });
         });
       }
     };

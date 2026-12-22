@@ -69,8 +69,9 @@
   /* ---------- active-time ticker (used by rest reminder & parent report) ---------- */
   var lastInteract = Date.now();
   var sessionSec = 0;
-  ['pointerdown', 'keydown'].forEach(function (ev) {
-    document.addEventListener(ev, function () { lastInteract = Date.now(); }, true);
+  // touchstart/mousedown too: iOS 12 and older Android webviews have no Pointer Events
+  ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function () { lastInteract = Date.now(); }, { capture: true, passive: true });
   });
   setInterval(function () {
     if (document.hidden) return;

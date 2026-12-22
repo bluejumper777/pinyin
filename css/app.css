@@ -64,7 +64,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 /* ---------- screen scaffold ---------- */
 .screen { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 .topbar {
-  position: sticky; top: 0; z-index: 20;
+  position: -webkit-sticky; position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 10px;
   padding: calc(8px + var(--safe-top)) 12px 8px;
   background: rgba(255, 246, 229, 0.92);
@@ -233,7 +233,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .confetti-layer i { position: absolute; top: -30px; border-radius: 3px; animation-name: fall; animation-timing-function: linear; animation-fill-mode: forwards; }
 
 .next-bar {
-  position: sticky; bottom: 0; z-index: 15; display: flex; justify-content: center;
+  position: -webkit-sticky; position: sticky; bottom: 0; z-index: 15; display: flex; justify-content: center;
   padding: 14px 16px calc(14px + var(--safe-bottom));
   background: linear-gradient(rgba(255,246,229,0), var(--bg) 35%);
 }

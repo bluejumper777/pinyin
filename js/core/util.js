@@ -157,6 +157,68 @@
     return out;
   };
 
+  /* ---------- flex `gap` fallback for old WebKit (iOS/iPadOS < 14.1) ----------
+   * Old Safari understands `gap` for grid but ignores it in flex containers, so buttons and cards touch.
+   * Where unsupported, add the gap as margins on flex children that have no margin of their own.
+   * Force it in a modern browser with ?gapfix to check (spacing then looks doubled). */
+  App.flexGapSupported = (function () {
+    try {
+      var d = document.createElement('div');
+      d.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+      d.appendChild(document.createElement('div'));
+      d.appendChild(document.createElement('div'));
+      (document.body || document.documentElement).appendChild(d);
+      var ok = d.scrollHeight === 1;
+      d.parentNode.removeChild(d);
+      return ok;
+    } catch (e) { return true; }
+  })();
+  if (!App.flexGapSupported || /[?&]gapfix/.test(location.search)) {
+    document.documentElement.className += ' no-flexgap';
+    var px = function (v) { var n = parseFloat(v); return isFinite(n) ? n : 0; };
+    var gapPending = false;
+    var fixGaps = function () {
+      gapPending = false;
+      if (!document.body) return;
+      var all = document.body.getElementsByTagName('*');
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i];
+        if (el.__gap === false) continue;
+        if (!el.__gap) {
+          var cs = window.getComputedStyle(el);
+          var flex = cs.display === 'flex' || cs.display === 'inline-flex' || cs.display === '-webkit-flex';
+          var rg = flex ? px(cs.rowGap) : 0, cg = flex ? px(cs.columnGap) : 0;
+          if (!rg && !cg) { el.__gap = false; continue; }
+          el.__gap = { rg: rg, cg: cg, col: cs.flexDirection.indexOf('column') === 0, wrap: !!cs.flexWrap && cs.flexWrap !== 'nowrap' };
+        }
+        var g = el.__gap, seen = 0;
+        for (var k = 0; k < el.children.length; k++) {
+          var c = el.children[k];
+          var ccs = window.getComputedStyle(c);
+          if (ccs.display === 'none' || ccs.position === 'absolute' || ccs.position === 'fixed') continue;
+          seen += 1;
+          if (c.__gapDone) continue;
+          c.__gapDone = true;
+          if (g.wrap) {
+            if (g.cg && !px(ccs.marginRight)) c.style.marginRight = g.cg + 'px';
+            if (g.rg && !px(ccs.marginBottom)) c.style.marginBottom = g.rg + 'px';
+          } else if (seen > 1) {
+            if (g.col) { if (g.rg && !px(ccs.marginTop)) c.style.marginTop = g.rg + 'px'; }
+            else if (g.cg && !px(ccs.marginLeft)) c.style.marginLeft = g.cg + 'px';
+          }
+        }
+      }
+    };
+    var scheduleGaps = function () {
+      if (gapPending) return;
+      gapPending = true;
+      (window.requestAnimationFrame || setTimeout)(fixGaps);
+    };
+    if (window.MutationObserver) new MutationObserver(scheduleGaps).observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', scheduleGaps);
+    scheduleGaps();
+  }
+
   App.todayKey = function (d) {
     d = d || new Date();
     var m = d.getMonth() + 1, day = d.getDate();

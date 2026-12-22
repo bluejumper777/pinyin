@@ -794,16 +794,27 @@
       listen(stage, 'pointercancel', cancel);
       listen(stage, 'lostpointercapture', function (e) { if (activeId === e.pointerId) up(e); });
     } else {
-      // very old browsers: touch + mouse fallback
-      var touchXY = function (fn) {
+      // very old browsers (iOS 12): touch + mouse fallback. Follow only the finger that started the stroke:
+      // a resting palm or second finger must not end the stroke or add points to it.
+      var touchId = null;
+      var touchXY = function (fn, start) {
         return function (e) {
-          var t = e.changedTouches && e.changedTouches[0];
-          if (!t) return;
+          var list = e.changedTouches, t = null;
+          if (!list || !list.length) return;
           e.preventDefault();
+          if (start) {
+            if (touchId !== null && e.touches && e.touches.length > 1) return;
+            t = list[0];
+            touchId = t.identifier;
+          } else {
+            for (var i = 0; i < list.length; i++) if (list[i].identifier === touchId) t = list[i];
+            if (!t) return;
+            if (e.type !== 'touchmove') touchId = null;
+          }
           fn({ clientX: t.clientX, clientY: t.clientY, preventDefault: function () { /* done */ } });
         };
       };
-      listen(stage, 'touchstart', touchXY(down), { passive: false });
+      listen(stage, 'touchstart', touchXY(down, true), { passive: false });
       listen(stage, 'touchmove', touchXY(move), { passive: false });
       listen(stage, 'touchend', touchXY(up), { passive: false });
       listen(stage, 'touchcancel', touchXY(cancel), { passive: false });

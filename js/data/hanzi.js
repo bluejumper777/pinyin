@@ -18,12 +18,12 @@
         { c: '七', py: 'qī', word: '七个', wordPy: 'qī gè', emoji: '7️⃣' },
         { c: '八', py: 'bā', word: '八个', wordPy: 'bā gè', emoji: '8️⃣' }
       ] },
-      { id: 'u2', title: '数一数', chars: [
+      { id: 'u2', title: '四五六', chars: [
         { c: '四', py: 'sì', word: '四个', wordPy: 'sì gè', emoji: '4️⃣' },
         { c: '五', py: 'wǔ', word: '五个', wordPy: 'wǔ gè', emoji: '5️⃣' },
         { c: '六', py: 'liù', word: '六个', wordPy: 'liù gè', emoji: '6️⃣' },
         { c: '九', py: 'jiǔ', word: '九个', wordPy: 'jiǔ gè', emoji: '9️⃣' },
-        { c: '个', py: 'gè', word: '一个', wordPy: 'yí gè', emoji: '' },
+        { c: '个', py: 'gè', word: '一个', wordPy: 'yí gè', emoji: '☝️' },
         { c: '几', py: 'jǐ', word: '几个', wordPy: 'jǐ gè', emoji: '❓' }
       ] },
       { id: 'u3', title: '我的身体', chars: [
@@ -112,7 +112,7 @@
         { c: '友', py: 'yǒu', word: '友好', wordPy: 'yǒu hǎo', emoji: '🤝' },
         { c: '开', py: 'kāi', word: '开心', wordPy: 'kāi xīn', emoji: '😄' },
         { c: '心', py: 'xīn', word: '爱心', wordPy: 'ài xīn', emoji: '❤️' },
-        { c: '同', py: 'tóng', word: '同学', wordPy: 'tóng xué', emoji: '👯' }
+        { c: '同', py: 'tóng', word: '同学', wordPy: 'tóng xué', emoji: '' }
       ] },
       { id: 'u14', title: '走一走', chars: [
         { c: '走', py: 'zǒu', word: '走路', wordPy: 'zǒu lù', emoji: '🚶' },
@@ -123,7 +123,7 @@
         { c: '飞', py: 'fēi', word: '飞机', wordPy: 'fēi jī', emoji: '✈️' }
       ] },
       { id: 'u15', title: '常用字', chars: [
-        { c: '不', py: 'bù', word: '不好', wordPy: 'bù hǎo', emoji: '🙅' },
+        { c: '不', py: 'bù', word: '不好', wordPy: 'bù hǎo', emoji: '👎' },
         { c: '是', py: 'shì', word: '是的', wordPy: 'shì de', emoji: '🙆' },
         { c: '有', py: 'yǒu', word: '没有', wordPy: 'méi yǒu', emoji: '' },
         { c: '在', py: 'zài', word: '在家', wordPy: 'zài jiā', emoji: '🏠' },
@@ -135,7 +135,7 @@
         { c: '门', py: 'mén', word: '大门', wordPy: 'dà mén', emoji: '🚪' },
         { c: '刀', py: 'dāo', word: '剪刀', wordPy: 'jiǎn dāo', emoji: '✂️' },
         { c: '牙', py: 'yá', word: '牙齿', wordPy: 'yá chǐ', emoji: '🦷' },
-        { c: '毛', py: 'máo', word: '毛衣', wordPy: 'máo yī', emoji: '🧶' },
+        { c: '毛', py: 'máo', word: '毛线', wordPy: 'máo xiàn', emoji: '🧶' },
         { c: '衣', py: 'yī', word: '衣服', wordPy: 'yī fu', emoji: '👕' }
       ] },
       { id: 'u17', title: '我会写', chars: [
