@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.0.1';
   var SHELL_CACHE = 'xmls-shell-' + VERSION;
   var AUDIO_CACHE = 'xmls-audio-v1'; // audio file names are stable/content-hashed, so it survives app updates
   var KEEP = [SHELL_CACHE, AUDIO_CACHE];

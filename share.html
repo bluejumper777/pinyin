@@ -42,7 +42,7 @@
 <body>
 <main>
   <h1><img src="icons/icon-192.png" alt="">在手机或平板上打开熊猫老师</h1>
-  <p class="sub">手机、平板和这台电脑要连接同一个 Wi-Fi。</p>
+  <p class="sub" id="sub">手机、平板和这台电脑要连接同一个 Wi-Fi。</p>
   <div class="wrap">
     <div class="qr" id="qr"><div class="msg">正在生成二维码…</div></div>
     <div class="side">
@@ -52,7 +52,7 @@
         <li>然后“<b>添加到主屏幕</b>”：iPhone / iPad 在 Safari 里点“分享”按钮 → “添加到主屏幕”；安卓手机在浏览器菜单里选“添加到主屏幕”或“安装应用”。</li>
         <li>在微信里打开时，先点右上角“…”，选“在浏览器打开”，再添加到主屏幕。</li>
       </ol>
-      <div class="note">使用期间，电脑上的黑色窗口不要关闭。扫不开时，可以在手机浏览器里直接输入上面的网址。</div>
+      <div class="note" id="note">使用期间，电脑上的黑色窗口不要关闭。扫不开时，可以在手机浏览器里直接输入上面的网址。</div>
       <div class="alt" id="alt"></div>
       <a class="open" id="open" href="index.html">在这台电脑上打开 →</a>
     </div>
@@ -74,6 +74,13 @@
   if (!isWeb(u)) u = location.href.replace(/[#?].*$/, '').replace(/share\.html$/, 'index.html');
   var qrBox = document.getElementById('qr');
   document.getElementById('url').textContent = u;
+
+  // Home-computer (LAN) mode needs the same Wi-Fi and the launcher window; a published https site does not.
+  var lan = /^http:\/\//i.test(u) || /^https?:\/\/(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|[^\/]+\.local[:\/])/i.test(u);
+  if (!lan) {
+    document.getElementById('sub').textContent = '这个网址在任何网络下都能打开，打开过一次后，没网也能用。';
+    document.getElementById('note').textContent = '扫不开时，可以在手机浏览器里直接输入上面的网址。';
+  }
 
   var alt = param('alt').split(',').filter(isWeb);
   if (alt.length) document.getElementById('alt').textContent = '扫不开时，也可以试试：' + alt.join('  ');
