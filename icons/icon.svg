@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- 熊猫老师 app icon. tools/make-icons.mjs rasterizes it; it relies on the ids "bg" and "panda". -->
+  <defs>
+    <linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb259"/>
+      <stop offset="1" stop-color="#ff7a2f"/>
+    </linearGradient>
+  </defs>
+  <rect id="bg" x="0" y="0" width="512" height="512" rx="112" ry="112" fill="url(#bgg)"/>
+  <g id="panda">
+    <ellipse cx="256" cy="452" rx="150" ry="16" fill="#000" opacity="0.10"/>
+    <circle cx="144" cy="146" r="64" fill="#2e2a33"/>
+    <circle cx="368" cy="146" r="64" fill="#2e2a33"/>
+    <circle cx="148" cy="150" r="30" fill="#4b4552"/>
+    <circle cx="364" cy="150" r="30" fill="#4b4552"/>
+    <ellipse cx="256" cy="272" rx="178" ry="164" fill="#ffffff"/>
+    <ellipse cx="190" cy="262" rx="45" ry="60" transform="rotate(38 190 262)" fill="#2e2a33"/>
+    <ellipse cx="322" cy="262" rx="45" ry="60" transform="rotate(-38 322 262)" fill="#2e2a33"/>
+    <circle cx="199" cy="258" r="19" fill="#ffffff"/>
+    <circle cx="313" cy="258" r="19" fill="#ffffff"/>
+    <circle cx="203" cy="261" r="10" fill="#2e2a33"/>
+    <circle cx="309" cy="261" r="10" fill="#2e2a33"/>
+    <circle cx="207" cy="255" r="4" fill="#ffffff"/>
+    <circle cx="313" cy="255" r="4" fill="#ffffff"/>
+    <ellipse cx="256" cy="322" rx="26" ry="17" fill="#2e2a33"/>
+    <path d="M230 346 q13 18 26 0 q13 18 26 0" fill="none" stroke="#2e2a33" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="146" cy="330" r="26" fill="#ff8fae" opacity="0.65"/>
+    <circle cx="366" cy="330" r="26" fill="#ff8fae" opacity="0.65"/>
+  </g>
+</svg>

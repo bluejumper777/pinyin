@@ -1,0 +1,23 @@
+Human syllable recordings in this folder (web/audio/syl/*.mp3)
+====================================================================
+
+Source:   Audio-CMN, https://github.com/hugolpz/audio-cmn/ (syllabs v.2, 64k)
+Citation: Audio-CMN (CCBYSA-4.0, 2015), Chen Wang, Hugo Pierre Lopez.
+Speaker:  Chen Wang.  Project management, compression, renaming: Hugo Lopez.
+          Recording software and technical support: Nicolas Vion.
+License:  Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+          https://creativecommons.org/licenses/by-sa/4.0/
+          These modified files are distributed under the same license (CC BY-SA 4.0).
+          No warranties are given.
+
+Modifications made for 熊猫老师 by tools/build-syllables.py:
+- files renamed from cmn-<id>.mp3 to <id>.mp3 (pinyin without tone marks + tone digit, ü written as v);
+  the interjection files (cmn-_*) and the neutral-tone files (cmn-*5) are not included;
+- leading and trailing silence shortened to about 30 ms / 60 ms, with short fade-in and fade-out;
+  where a recording stops with a hard cut (splice click), the cut was replaced by a 15 ms fade-out;
+- loudness normalised to a common level (ITU-R BS.1770 K-weighted, gated), peaks limited to -1 dBFS;
+- downmixed/re-encoded as mono MP3, 64 kbps CBR, at the original sample rate;
+- ong1.mp3 to ong4.mp3 do not exist in Audio-CMN: they were derived by removing the initial consonant
+  of another recording with the same final and tone, cut just after the voicing onset and faded in
+  over 15 ms:
+  ong1 from hong1, ong2 from hong2, ong3 from hong3, ong4 from hong4.
